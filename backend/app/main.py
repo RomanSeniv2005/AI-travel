@@ -1,0 +1,15 @@
+from fastapi import FastAPI
+
+app = FastAPI(
+    title="AI Travel Agent API",
+    description="Backend API for a production-style AI Travel Agent",
+    version="0.1.0",
+)
+
+
+@app.get("/health")
+def health_check():
+    return {
+        "status": "ok",
+        "service": "ai-travel-agent-api",
+    }
