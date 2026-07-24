@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from app.api.travel import router as travel_router
 
 app = FastAPI(
     title="AI Travel Agent API",
@@ -13,3 +14,5 @@ def health_check():
         "status": "ok",
         "service": "ai-travel-agent-api",
     }
+
+app.include_router(travel_router)
