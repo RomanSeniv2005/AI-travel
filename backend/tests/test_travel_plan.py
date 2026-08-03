@@ -20,6 +20,16 @@ def test_travel_plan_returns_candidate_destinations():
     assert data["parsed_request"]["missing_fields"] == []
     assert data["candidate_destinations"]
     assert data["candidate_destinations"][0]["city"] == "Antalya"
+    assert data["candidate_destinations"][0]["flight_estimate"] == {
+        "origin_city": "Warsaw",
+        "origin_iata": "WAW",
+        "destination_iata": "AYT",
+        "price": 220,
+        "currency": "EUR",
+        "stops": 1,
+        "airline": "Mock SunExpress",
+        "is_mock": True,
+    }
     assert data["next_action"] == "show_candidate_destinations"
 
 

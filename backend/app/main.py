@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.api.destinations import router as destinations_router
+from app.api.flights import router as flights_router
 from app.api.travel import router as travel_router
 
 app = FastAPI(
@@ -19,3 +20,4 @@ def health_check():
 
 app.include_router(travel_router)
 app.include_router(destinations_router)
+app.include_router(flights_router)

@@ -2,6 +2,7 @@ from pydantic import BaseModel, Field
 from typing import Literal
 
 from app.schemas.destination import ScoredDestination
+from app.schemas.flight import FlightEstimate
 
 
 class TravelRequestCreate(BaseModel):
@@ -27,7 +28,11 @@ class ParsedTravelRequest(BaseModel):
     missing_fields: list[str]
 
 
+class TravelPlanDestination(ScoredDestination):
+    flight_estimate: FlightEstimate | None = None
+
+
 class TravelPlanResponse(BaseModel):
     parsed_request: ParsedTravelRequest
-    candidate_destinations: list[ScoredDestination]
+    candidate_destinations: list[TravelPlanDestination]
     next_action: Literal["ask_clarification", "show_candidate_destinations"]

@@ -4,10 +4,12 @@ from app.schemas.destination import DestinationSearchPreferences, DestinationSea
 from app.schemas.travel import (
     ParsedTravelRequest,
     TravelPlanRequest,
+    TravelPlanDestination,
     TravelPlanResponse,
     TravelRequestCreate,
 )
 from app.services.destination_service import search_destinations
+from app.services.flight_service import get_mock_flight_estimate
 from app.services.travel_parser import parse_travel_request
 
 
@@ -39,8 +41,22 @@ def create_travel_plan(payload: TravelPlanRequest):
         ),
     )
 
+    candidate_destinations = [
+        TravelPlanDestination(
+            **destination.model_dump(),
+            flight_estimate=get_mock_flight_estimate(
+                origin_city=parsed_request.origin,
+                destination_iata=destination.iata_code,
+                month=parsed_request.month,
+                duration_days=parsed_request.duration_days,
+                currency=parsed_request.currency or "EUR",
+            ),
+        )
+        for destination in search_destinations(search_request)
+    ]
+
     return TravelPlanResponse(
         parsed_request=parsed_request,
-        candidate_destinations=search_destinations(search_request),
+        candidate_destinations=candidate_destinations,
         next_action="show_candidate_destinations",
     )
