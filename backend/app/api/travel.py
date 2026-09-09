@@ -10,6 +10,8 @@ from app.schemas.travel import (
 )
 from app.services.destination_service import search_destinations
 from app.services.flight_service import get_mock_flight_estimate
+from app.services.hotel_service import get_mock_hotel_estimate
+from app.services.weather_service import get_mock_weather_estimate
 from app.services.travel_parser import parse_travel_request
 
 
@@ -51,6 +53,16 @@ def create_travel_plan(payload: TravelPlanRequest):
                 duration_days=parsed_request.duration_days,
                 currency=parsed_request.currency or "EUR",
             ),
+            hotel_estimate=get_mock_hotel_estimate(
+                destination_iata=destination.iata_code,
+                duration_days=parsed_request.duration_days,
+                month=parsed_request.month,
+                currency=parsed_request.currency or "EUR",
+            ),
+            weather_estimate=get_mock_weather_estimate(
+                destination_iata=destination.iata_code,
+                month=parsed_request.month,
+            ) if parsed_request.month else None,
         )
         for destination in search_destinations(search_request)
     ]

@@ -30,6 +30,20 @@ def test_travel_plan_returns_candidate_destinations():
         "airline": "Mock SunExpress",
         "is_mock": True,
     }
+    assert data["candidate_destinations"][0]["hotel_estimate"] == {
+        "destination_iata": "AYT",
+        "price_per_night": 62,
+        "nights": 6,
+        "total_price": 372,
+        "currency": "EUR",
+        "hotel_quality": "mid-range",
+        "is_mock": True,
+    }
+    assert all(
+        destination["flight_estimate"] is not None
+        and destination["hotel_estimate"] is not None
+        for destination in data["candidate_destinations"]
+    )
     assert data["next_action"] == "show_candidate_destinations"
 
 

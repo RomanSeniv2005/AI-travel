@@ -3,6 +3,8 @@ from typing import Literal
 
 from app.schemas.destination import ScoredDestination
 from app.schemas.flight import FlightEstimate
+from app.schemas.hotel import HotelEstimate
+from app.schemas.weather import WeatherEstimate
 
 
 class TravelRequestCreate(BaseModel):
@@ -30,6 +32,8 @@ class ParsedTravelRequest(BaseModel):
 
 class TravelPlanDestination(ScoredDestination):
     flight_estimate: FlightEstimate | None = None
+    hotel_estimate: HotelEstimate | None = None
+    weather_estimate: WeatherEstimate | None = None
 
 
 class TravelPlanResponse(BaseModel):
