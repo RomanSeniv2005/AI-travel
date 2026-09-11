@@ -15,7 +15,7 @@ from app.services.hotel_service import get_mock_hotel_estimate
 from app.services.recommendation_service import generate_recommendation
 from app.services.scoring_service import score_destination
 from app.services.travel_parser import parse_travel_request
-from app.services.weather_service import get_mock_weather_estimate
+from app.services.weather_service import get_weather_estimate
 
 
 router = APIRouter(prefix="/api/travel", tags=["travel"])
@@ -64,7 +64,7 @@ def create_travel_plan(payload: TravelPlanRequest):
             currency=currency,
         )
         weather_estimate = (
-            get_mock_weather_estimate(
+            get_weather_estimate(
                 destination_iata=destination.iata_code,
                 month=parsed_request.month,
             )

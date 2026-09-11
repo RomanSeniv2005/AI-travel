@@ -1,3 +1,5 @@
+import os
+
 from app.schemas.weather import WeatherEstimate
 
 # (temp_c, rain_risk, weather_score) by destination and month
@@ -156,3 +158,13 @@ def get_mock_weather_estimate(
         rain_risk=rain_risk,
         weather_score=weather_score,
     )
+
+
+def get_weather_estimate(destination_iata: str, month: str) -> WeatherEstimate:
+    if os.getenv("USE_REAL_WEATHER", "false").lower() == "true":
+        from app.providers.open_meteo_provider import OpenMeteoProvider
+        try:
+            return OpenMeteoProvider().get_weather_estimate(destination_iata, month)
+        except Exception:
+            pass
+    return get_mock_weather_estimate(destination_iata, month)
